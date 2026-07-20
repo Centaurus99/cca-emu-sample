@@ -1,0 +1,5 @@
+start_time_secs,duration_secs,down_delay_delay,down_bandwidth_bandwidth,up_delay_delay,up_bandwidth_bandwidth
+0.0,20.0,20ms,10Mbps,20ms,100Mbps
+20.0,20.0,20ms,20Mbps,20ms,100Mbps
+40.0,20.0,20ms,10Mbps,20ms,100Mbps
+60.0,5.0,20ms,10Mbps,20ms,100Mbps

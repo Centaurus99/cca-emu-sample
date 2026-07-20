@@ -82,6 +82,16 @@ uv run analyze.py results/latest --start 0  --end 3    # STARTUP
 uv run analyze.py results/latest --start 40            # 40 s -> end of run
 ```
 
+## Example results
+
+`results/example-bbr/` and `results/example-kern_bbr/` are committed sample
+runs (60 s each): their `plots/` and `summary.txt` show the output without
+running anything (the raw captures and logs under `data/` and `logs/` are not
+committed). Compare `plots/throughput_19-22s.png` (the 10->20 Mbps ramp): stock
+`bbr` reaches the new rate in one smooth probe, while `kern_bbr` climbs to it as
+a per-RTT staircase, which is the whole point of the `kern_bbr` patch (see
+`kern-mod/`).
+
 ## Outputs (per run, under `results/run-<ts>/`)
 
 | file                         | contents                                            |

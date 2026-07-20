@@ -1,0 +1,8 @@
+timestamp     : 20260721-005503
+duration_s    : 60
+congestion    : kern_bbr
+ss_interval_s : 0.01
+iperf_port    : 5201
+rattan        : rattan 0.1.1
+iperf3        : iperf 3.7 (cJSON 1.5.2)
+kernel        : 5.4.0-216-generic

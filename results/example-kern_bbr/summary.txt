@@ -1,0 +1,19 @@
+=== CCA over rattan run summary ===
+
+iperf3 sent     : 12.681 Mbps
+iperf3 received : 12.507 Mbps
+iperf3 retrans  : 0
+
+per-phase (from ss samples):
+  phase                goodput  inflight_KB  srtt_ms  minrtt  retrans
+  0-20s @10Mbps          9.30M         53.2     45.5    40.4        0
+  20-40s @20Mbps        18.40M         99.6     42.5    40.4        0
+  40-60.2612s @10Mbps     9.43M         69.6     59.1    40.4        0
+
+overall min srtt : 40.5 ms
+overall max srtt : 176.4 ms
+total retrans    : 0 segments
+max inflight     : 214.3 KB
+ss samples       : 2163
+
+per-packet RTT   : n=33276, min=40.3 p50=42.6 p95=73.4 max=177.7 ms
