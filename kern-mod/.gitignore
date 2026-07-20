@@ -1,0 +1,9 @@
+# This directory tracks only the kern_bbr module sources + docs.
+# Ignore everything else: kernel-module build output, other CC sources,
+# and debug/baseline variants.
+*
+!.gitignore
+!README.md
+!Kbuild
+!Makefile
+!kern_bbr.c

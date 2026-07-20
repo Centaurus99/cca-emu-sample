@@ -1,0 +1,58 @@
+# CCA experiment topology for rattan.
+#
+# Two isolated network namespaces connected by rattan:
+#   - left  namespace  : iperf3 server  (data sink)
+#   - right namespace  : iperf3 client  (data sender, runs the CCA + monitors)
+#
+# Traffic direction:
+#   data  path : right -> down_* cells -> left   (the bottleneck we shape)
+#   ack   path : left  -> up_*   cells -> right  (fixed, fast, ~lossless)
+#
+# Target network:
+#   RTT              = 40 ms  (up_delay 20 ms + down_delay 20 ms)
+#   downlink (data) bandwidth = 10 -> 20 -> 10 Mbps, 20 / 20 / 20 s per phase
+#                              (driven by traces/bw_trace.json)
+#
+# BDP reference @ 40 ms RTT:  10 Mbps -> 50 KB,  20 Mbps -> 100 KB.
+# down_bandwidth buffer (byte_limit) is a DEEP 10x BDP@20Mbps = 1 MB, so tail
+# drops are effectively never the limiter: with BBR its own in-flight cap keeps
+# the queue near ~1 BDP anyway, unlike a loss-based CCA that would fill this
+# whole buffer.
+
+[env]
+mode = "Isolated"
+left_veth_count = 1
+right_veth_count = 1
+
+[links]
+# uplink: left -> right  (ACK path)
+left = "up_bandwidth"
+up_bandwidth = "up_delay"
+up_delay = "right"
+# downlink: right -> left  (DATA path, bottleneck)
+right = "down_bandwidth"
+down_bandwidth = "down_delay"
+down_delay = "left"
+
+# ---------------- ACK path (fixed, fast) ----------------
+[cells.up_delay]
+type = "Delay"
+delay = "20ms"
+
+[cells.up_bandwidth]
+type = "Bw"
+queue = "Infinite"
+bandwidth = "100Mbps"
+
+# ---------------- DATA path (bottleneck) ----------------
+[cells.down_delay]
+type = "Delay"
+delay = "20ms"
+
+[cells.down_bandwidth]
+type = "BwReplay"
+queue = "DropTail"
+trace = "${EXP_DIR}/traces/bw_trace.json"
+
+[cells.down_bandwidth.queue_config]
+byte_limit = 1000000
